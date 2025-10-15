@@ -1,0 +1,17 @@
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #0B0C10; 
+  font-family: 'Poppins', sans-serif;
+}
+
+#App_Component_Section{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  gap: 40px;
+}
