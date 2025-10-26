@@ -7,7 +7,7 @@ const Projects = [
 
     {
         id: 1,
-        image : img1,
+        image : img4,
         tittle : "Untitled UI ",
         title : [
             "IOT","Web","UI","Html","Css","Landing Page","UX","FirBase","Authentication",
@@ -26,7 +26,7 @@ const Projects = [
             "Design","Web Layout","Frontend","Responsive","UI/UX Layout",
             "Case Study","Web Design", "Portfolio Project"
         ],
-        link:"https://masthan798.github.io"
+        link:"https://masthan798.github.io/Wave/"
         
     },
      {
@@ -44,7 +44,7 @@ const Projects = [
     },
      {
         id: 4,
-        image : img4,
+        image : img1,
         tittle : "Landing UI",
         title : [
             "IOT","Web","UI","Html","Css","Landing Page","UX",

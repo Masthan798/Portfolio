@@ -223,6 +223,12 @@ input[type=number] {
   }
 }
 
+.form_result{
+  font-size: 16px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: alicebluew;
+}
+
 
 
 @media (max-width:768px){

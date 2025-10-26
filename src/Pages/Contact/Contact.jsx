@@ -1,33 +1,26 @@
-import React, { useRef } from "react";
-import emailjs from "emailjs-com";
+import React, { useState } from "react";
 import "./Contact.css";
 
 const Contact = () => {
-  const form = useRef();
+  const [result, setResult] = useState("");
 
-  const sendEmail = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
+    const formData = new FormData(e.target);
+    formData.append("access_key", "1ae6a5df-9b07-4020-b027-a64ff464d21e");
 
-    emailjs
-      .sendForm(
-        "service_yi3bhtm",
-        "template_3gr4wwh",
-        form.current,
-        "BrmQubfkiwa5TLlIa"
-      )
-      .then(
-        (result) => {
-          console.log(result.text);
-          alert("✅ Message Sent Successfully!");
-          form.current.reset();
-        },
-        (error) => {
-          console.log(error.text);
-          alert(
-            "❌ Failed to Send Message. Please try again! Because API key not in public . So Connect to Whatsapp"
-          );
-        }
-      );
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      body: formData,
+    });
+
+    const data = await response.json();
+    if (data.success) {
+      setResult("✅ Message Sent Successfully!");
+      e.target.reset();
+    } else {
+      setResult("❌ Failed to Send Message. Please try again!");
+    }
   };
 
   return (
@@ -41,15 +34,12 @@ const Contact = () => {
               opportunities to be part of your vision.
             </p>
           </div>
-          <form
-            id="Contact_Left_Home_container"
-            ref={form}
-            onSubmit={sendEmail}
-          >
+
+          <form id="Contact_Left_Home_container" onSubmit={onSubmit}>
             <div className="Contact_Input">
               <input
                 type="text"
-                name="from_name"
+                name="name"
                 placeholder="Contact Name"
                 required
               />
@@ -64,7 +54,6 @@ const Contact = () => {
                 name="postcode"
                 placeholder="Postcode"
                 maxLength={6}
-                pattern="\d{6}"
                 required
               />
             </div>
@@ -74,14 +63,13 @@ const Contact = () => {
                 name="phone"
                 placeholder="Contact Phone"
                 maxLength={10}
-                pattern="\d{10}"
                 required
               />
             </div>
             <div className="Contact_Input">
               <input
                 type="email"
-                name="from_email"
+                name="email"
                 placeholder="E-Mail"
                 required
               />
@@ -90,17 +78,19 @@ const Contact = () => {
               <textarea
                 name="message"
                 placeholder="Let's talk about your idea"
+                required
               />
             </div>
 
             <button type="submit" className="contact_btn">
               Submit
             </button>
+            <p className="form_result">{result}</p>
           </form>
 
           <div id="Contact_info">
             <div className="contact_Info_box">
-              <i class="fa-brands fa-whatsapp"></i>
+              <i className="fa-solid fa-phone-volume"></i>
               <p>7981155096</p>
             </div>
             <div className="contact_Info_box">
